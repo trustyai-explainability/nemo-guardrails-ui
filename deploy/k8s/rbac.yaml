@@ -1,0 +1,26 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: nemo-guardrails-ui-role
+rules:
+- apiGroups: [""]
+  resources: ["configmaps", "secrets"]
+  verbs: ["get", "list", "create", "update", "delete"]
+- apiGroups: ["serving.kserve.io"]
+  resources: ["inferenceservices", "servingruntimes"]
+  verbs: ["get", "list", "create", "delete"]
+- apiGroups: ["trustyai.opendatahub.io"]
+  resources: ["nemoguardrails"]
+  verbs: ["get", "list", "create", "update", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: nemo-guardrails-ui-rolebinding
+subjects:
+- kind: ServiceAccount
+  name: nemo-guardrails-ui
+roleRef:
+  kind: Role
+  name: nemo-guardrails-ui-role
+  apiGroup: rbac.authorization.k8s.io

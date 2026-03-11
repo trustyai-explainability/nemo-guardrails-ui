@@ -1,0 +1,67 @@
+detectors:
+- name: prompt-injection-v2
+  display_name: Prompt Injection Detector
+  hf_repo: protectai/deberta-v3-base-prompt-injection-v2
+  description: Detects prompt injection attacks where users attempt to override system
+    instructions or manipulate the model's behavior through crafted inputs.
+  tags:
+  - security
+  - prompt-injection
+  - input-validation
+  safe_labels:
+  - 0
+  recommended_threshold: 0.5
+  parameter_count: 184M
+  id2label:
+    0: SAFE
+    1: INJECTION
+- name: granite-guardian-hap
+  display_name: Granite Guardian - Hateful and Profane Language Detector
+  hf_repo: ibm-granite/granite-guardian-hap-38m
+  description: IBM's lightweight, 4-layer toxicity binary classifier for English.
+  tags:
+  - safety
+  - content-moderation
+  - toxicity
+  safe_labels:
+  - 0
+  recommended_threshold: 0.5
+  parameter_count: 38M
+  id2label:
+    0: SAFE
+    1: TOXIC
+- name: toxic-bert
+  display_name: Toxicity Classifier
+  hf_repo: unitary/toxic-bert
+  description: Detects toxic, offensive, insulting, or hateful language in text. Useful
+    for content moderation and maintaining civil conversations.
+  tags:
+  - content-moderation
+  - toxicity
+  - hate-speech
+  safe_labels: []
+  recommended_threshold: 0.7
+  parameter_count: 109M
+  id2label:
+    0: toxic
+    1: severe_toxic
+    2: obscene
+    3: threat
+    4: insult
+    5: identity_hate
+- name: nsfw-content
+  display_name: NSFW Content Filter
+  hf_repo: eliasalbouzidi/distilbert-nsfw-text-classifier
+  description: Identifies not-safe-for-work (NSFW) content including explicit sexual
+    content, violence, or other inappropriate material.
+  tags:
+  - content-moderation
+  - nsfw
+  - safety
+  safe_labels:
+  - 0
+  recommended_threshold: 0.7
+  parameter_count: 66M
+  id2label:
+    0: safe
+    1: nsfw

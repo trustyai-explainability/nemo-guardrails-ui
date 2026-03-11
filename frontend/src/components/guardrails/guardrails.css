@@ -1,0 +1,59 @@
+/* React Flow custom styles */
+.react-flow__node {
+  font-size: 14px;
+  border-radius: 4px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.react-flow__node.selected {
+  box-shadow: 0 0 0 3px #0066cc;
+}
+
+/* Disable drag cursor since nodes aren't draggable */
+.react-flow__node {
+  cursor: default !important;
+}
+
+.react-flow__node[data-selectable="true"] {
+  cursor: pointer !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+  stroke: #6a6e73;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #004080;
+  stroke-width: 3;
+}
+
+.react-flow__controls {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.react-flow__minimap {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Guardrail node styles */
+.guardrail-node-input {
+  background: #e7f1ff;
+  border: 2px solid #004080;
+}
+
+.guardrail-node-output {
+  background: #fff4e5;
+  border: 2px solid #795600;
+}
+
+.model-node {
+  background: #e7f6e7;
+  border: 2px solid #1e4620;
+}
+
+.model-node-unconfigured {
+  background: #f5f5f5;
+  border: 2px dashed #999;
+}

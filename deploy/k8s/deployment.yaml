@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nemo-guardrails-ui
+  labels:
+    app: nemo-guardrails-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nemo-guardrails-ui
+  template:
+    metadata:
+      labels:
+        app: nemo-guardrails-ui
+    spec:
+      serviceAccountName: nemo-guardrails-ui
+      containers:
+      # Backend container
+      - name: backend
+        image: quay.io/rgeada/nemo-guardrails-ui-backend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+          name: backend
+        env:
+        - name: K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: K8S_IN_CLUSTER
+          value: "true"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+
+      # Frontend container
+      - name: frontend
+        image: quay.io/rgeada/nemo-guardrails-ui-frontend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          name: http
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nemo-guardrails-ui
+  labels:
+    app: nemo-guardrails-ui
+spec:
+  type: ClusterIP
+  selector:
+    app: nemo-guardrails-ui
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+    name: http
